@@ -112,8 +112,9 @@ function DashboardPage() {
                   <p className="text-slate-500 mb-1">📅 {wedding.event_date}</p>
                   <p className="text-slate-500 mb-6">📍 {wedding.location_address}</p>
                   <div className="flex gap-4 border-t pt-6">
-                    <button onClick={() => navigate(`/w/test-wedding`)} className="bg-stone-800 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-stone-700">
-                      Посмотреть сайт для гостей
+                    {/* Теперь кнопка ведет внутрь админки конкретной свадьбы */}
+                    <button onClick={() => navigate(`/manage/${wedding.id}`)} className="bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-blue-700">
+                     Настроить свадьбу
                     </button>
                   </div>
                 </div>

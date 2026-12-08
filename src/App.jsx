@@ -3,6 +3,9 @@ import HomePage from './pages/HomePage';
 import GuestPage from './pages/GuestPage';
 import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
+import ManageWeddingPage from './pages/ManageWeddingPage';
+import InvitationPage from './pages/InvitationPage';
+import AdminPage from './pages/AdminPage';
 
 function App() {
   return (
@@ -17,6 +20,12 @@ function App() {
         <Route path="/auth" element={<AuthPage />} />
 
         <Route path="/dashboard" element={<DashboardPage />} />
+        
+        <Route path="/manage/:id" element={<ManageWeddingPage />} />
+
+        <Route path="/invitation/:token" element={<InvitationPage />} />
+
+        <Route path="/admin" element={<AdminPage />} />
       </Routes>
     </BrowserRouter>
   );
