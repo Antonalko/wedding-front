@@ -1,1 +1,29 @@
 @import "tailwindcss";
+html,
+body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Безопасные отступы для «чёлки» и нижней полосы iOS/Android в режиме PWA */
+body {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Убирает принудительный автозум экрана в iOS Safari при фокусе на полях ввода */
+@media (max-width: 640px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='color']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Скрытие полосы прокрутки для горизонтальных свайпаемых вкладок */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

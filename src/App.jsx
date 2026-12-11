@@ -6,6 +6,8 @@ import DashboardPage from './pages/DashboardPage';
 import ManageWeddingPage from './pages/ManageWeddingPage';
 import InvitationPage from './pages/InvitationPage';
 import AdminPage from './pages/AdminPage';
+import GuestAlbumPage from './pages/GuestAlbumPage';
+import LegalPage from './pages/LegalPage';
 
 function App() {
   return (
@@ -26,6 +28,12 @@ function App() {
         <Route path="/invitation/:token" element={<InvitationPage />} />
 
         <Route path="/admin" element={<AdminPage />} />
+
+        <Route path="/album/:weddingId" element={<GuestAlbumPage />} />
+
+        <Route path="/privacy" element={<LegalPage type="privacy" />} />
+
+        <Route path="/terms" element={<LegalPage type="terms" />} />
       </Routes>
     </BrowserRouter>
   );

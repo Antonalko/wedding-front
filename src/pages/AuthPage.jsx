@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api';
+import ConsentCheckbox from '../components/ConsentCheckbox';
 
 function AuthPage() {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [consent, setConsent] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
@@ -65,13 +67,21 @@ function AuthPage() {
             className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
             required
           />
-          <button type="submit" className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition">
+          {!isLogin && (
+            <ConsentCheckbox checked={consent} onChange={setConsent} />
+          )}
+
+          <button
+            type="submit"
+            disabled={!isLogin && !consent}
+            className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition disabled:opacity-50"
+          >
             {isLogin ? 'Войти' : 'Зарегистрироваться'}
           </button>
         </form>
 
         <button 
-          onClick={() => { setIsLogin(!isLogin); setError(''); }}
+          onClick={() => { setIsLogin(!isLogin); setError(''); setConsent(false); }}
           className="w-full text-center mt-6 text-sm text-slate-500 hover:text-slate-700"
         >
           {isLogin ? 'Нет аккаунта? Создать' : 'Уже есть аккаунт? Войти'}
